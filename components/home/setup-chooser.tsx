@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { ZoomImage } from '@/components/ui/zoom-image';
 import { whatsappUrl } from '@/lib/company';
 import { LINKED_SOLUTIONS, ROUTES } from '@/lib/constants';
+import { ESEALS_NAV_LINK } from '@/components/layout/nav-data';
 import { INDUSTRY_PHOTOS } from '@/lib/media/industries';
 import { SOLUTION_PHOTOS } from '@/lib/media/solutions';
 import type { PublicIndustry } from '@/types/content';
@@ -39,6 +40,8 @@ type Choice = {
   industry?: string;
   photo?: StaticImageData;
   whatsapp: string;
+  /** A service page outside /solutions, listed before the sector link. */
+  page?: { href: string; label: string };
 };
 
 const CHOICES: Choice[] = [
@@ -66,12 +69,15 @@ const CHOICES: Choice[] = [
     whatsapp: 'Hello Nebsam, I am asking about tracking for my trucks.',
   },
   {
+    // Sprint 17: container-e-seal was retired for /eseals, and this line now
+    // restates the eSeals page (its meta description) instead.
     title: 'Cargo and containers',
-    text: 'Electronic access control, GPS tracking and tamper detection on a container, for the whole journey.',
-    solutions: ['container-e-seal'],
+    text: 'KRA-approved eSeals and e-fuel seals for transit and export cargo.',
+    solutions: [],
+    page: ESEALS_NAV_LINK,
     industry: 'cross-border-transport',
     photo: INDUSTRY_PHOTOS['cross-border-transport']?.portrait,
-    whatsapp: 'Hello Nebsam, I am asking about cargo and container security.',
+    whatsapp: 'Hello Nebsam, I am asking about eSeals for cargo.',
   },
 ];
 
@@ -107,6 +113,7 @@ export function SetupChooser({ industries }: { industries: PublicIndustry[] }) {
                   ? [{ href: ROUTES.solution(slug), label: solutionName.get(slug) as string }]
                   : [],
               ),
+              ...(choice.page ? [choice.page] : []),
               ...(choice.industry && industryName.get(choice.industry)
                 ? [
                     {

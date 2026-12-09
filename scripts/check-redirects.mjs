@@ -26,7 +26,9 @@ const EXPECTED = [
   ['/services/speed-governors', '/solutions/speed-governors'],
   ['/services/car-alarms', '/solutions/vehicle-security'],
   // Found in Sprint 0, absent from every prior inventory.
-  ['/services/electronic-cargo-tracking-system', '/solutions/container-e-seal'],
+  ['/services/electronic-cargo-tracking-system', '/eseals'],
+  // Retired in Sprint 17, replaced by /eseals.
+  ['/solutions/container-e-seal', '/eseals'],
   // Dead nav links on the old site.
   ['/team', '/about'],
   ['/clients', '/about'],

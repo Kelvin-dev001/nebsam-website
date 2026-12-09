@@ -78,6 +78,19 @@ export const DEFERRED_SOLUTION_SLUGS = ['fleet-management', 'asset-tracking'] as
 export const DRAFT_SOLUTION_SLUGS: readonly string[] = ['school-bus-management'];
 
 /**
+ * RETIRED, and 301'd to a replacement (next.config.mjs). Sprint 17, Kelvin's
+ * decision of 9 Dec 2026: `container-e-seal` was titled "Electronic Cargo
+ * Tracking System (ECTS)" but described a commercial e-lock, while ECTS now
+ * means the KRA customs eSeal service on /eseals. Two pages answering to ECTS
+ * would compete with each other and contradict each other.
+ *
+ * Filtered out in code (here and in lib/content) as well as unpublished by
+ * migration 0051, so the retirement lands with the deploy whenever the
+ * migration is applied. Never remove a slug from here while it still redirects.
+ */
+export const RETIRED_SOLUTION_SLUGS: readonly string[] = ['container-e-seal'];
+
+/**
  * The solutions a link may point at: every launch solution except drafts.
  * Navigation, the footer, the 404 page and llms.txt all read this, not
  * LAUNCH_SOLUTIONS — until Sprint 12b they linked to the draft, a 404, on every
@@ -85,7 +98,7 @@ export const DRAFT_SOLUTION_SLUGS: readonly string[] = ['school-bus-management']
  * view instead, for the same reason.)
  */
 export const LINKED_SOLUTIONS = LAUNCH_SOLUTIONS.filter(
-  (s) => !DRAFT_SOLUTION_SLUGS.includes(s.slug),
+  (s) => !DRAFT_SOLUTION_SLUGS.includes(s.slug) && !RETIRED_SOLUTION_SLUGS.includes(s.slug),
 );
 
 export const PRODUCT_CATEGORIES = [
@@ -180,7 +193,9 @@ export const ARTICLE_SOLUTION: Readonly<Record<string, string>> = {
   'what-is-an-anti-jamming-tracker': 'vehicle-security',
   'how-fuel-siphoning-is-detected': 'fuel-monitoring',
   'what-is-a-poc-radio': 'radio-communication',
-  'what-is-a-container-e-seal': 'container-e-seal',
+  // 'what-is-a-container-e-seal' pointed at container-e-seal, retired in
+  // Sprint 17 (RETIRED_SOLUTION_SLUGS). Unmapped until the article is reviewed
+  // against /eseals (register V109).
 };
 
 /**

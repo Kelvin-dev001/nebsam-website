@@ -49,9 +49,22 @@ const redirects = async () => [
   // A live route with its own canonical, Service schema, OG image and ~20
   // images, missing from public/sitemap.xml, the captured URL list AND the
   // brief. The single most likely URL to have been lost at cutover.
+  //
+  // SPRINT 17 REPOINTED IT AT /eseals, straight there rather than through
+  // /solutions/container-e-seal, so there is no redirect chain. ECTS now means
+  // the KRA customs eSeal service, which is what /eseals is about.
   {
     source: '/services/electronic-cargo-tracking-system',
-    destination: '/solutions/container-e-seal',
+    destination: '/eseals',
+    permanent: true,
+  },
+
+  // ─── Retired in Sprint 17 (RETIRED_SOLUTION_SLUGS, lib/constants.ts) ──────
+  // Titled "ECTS" but describing a commercial e-lock; replaced by /eseals at
+  // Kelvin's decision, 9 Dec 2026. Migration 0051 unpublishes the row.
+  {
+    source: '/solutions/container-e-seal',
+    destination: '/eseals',
     permanent: true,
   },
 

@@ -1,5 +1,6 @@
 import 'server-only';
 import { publicClient, isDatabaseConfigured } from '@/lib/supabase/server';
+import { RETIRED_SOLUTION_SLUGS } from '@/lib/constants';
 import type {
   PublicBlogPost,
   PublicBranch,
@@ -63,6 +64,16 @@ export { isDatabaseConfigured };
 
 // ── Solutions ───────────────────────────────────────────────────────────────
 
+/**
+ * A retired solution (RETIRED_SOLUTION_SLUGS) is dropped here as well as in the
+ * database (migration 0051). The view alone would make the retirement wait on
+ * the migration being applied; this makes it land with the deploy that adds
+ * the redirect, so no index, sitemap or industry page links to a 301.
+ */
+function notRetired(s: PublicSolution): boolean {
+  return !s.slug || !RETIRED_SOLUTION_SLUGS.includes(s.slug);
+}
+
 export async function getSolutions(): Promise<Result<PublicSolution[]>> {
   return query(async (db) => {
     const { data, error } = await db
@@ -70,11 +81,12 @@ export async function getSolutions(): Promise<Result<PublicSolution[]>> {
       .select('*')
       .order('sort_order', { ascending: true });
     if (error) throw error;
-    return (data ?? []) as PublicSolution[];
+    return ((data ?? []) as PublicSolution[]).filter(notRetired);
   }, []);
 }
 
 export async function getSolutionBySlug(slug: string): Promise<Result<PublicSolution | null>> {
+  if (RETIRED_SOLUTION_SLUGS.includes(slug)) return { data: null, configured: true };
   return query(async (db) => {
     const { data, error } = await db
       .from('public_solutions')
@@ -284,7 +296,7 @@ export async function getSolutionsForIndustry(
       .in('id', ids)
       .order('sort_order', { ascending: true });
     if (error) throw error;
-    return (data ?? []) as PublicSolution[];
+    return ((data ?? []) as PublicSolution[]).filter(notRetired);
   }, []);
 }
 
