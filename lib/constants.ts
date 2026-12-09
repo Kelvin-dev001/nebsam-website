@@ -32,6 +32,8 @@ export const ROUTES = {
   bookInstallation: '/support/book-installation',
   contact: '/contact',
   quote: '/quote',
+  /** KRA customs eSeals (RECTS / ECTS). Sprint 17; the brief fixes this URL. */
+  eseals: '/eseals',
   privacy: '/legal/privacy-policy',
   terms: '/legal/terms',
   cookies: '/legal/cookies',

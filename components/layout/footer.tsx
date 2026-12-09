@@ -1,6 +1,6 @@
 import { BRANCHES, CANONICAL_DESCRIPTION, COMPANY, CONTACT, COVERAGE_TOWNS } from '@/lib/company';
 import { LINKED_SOLUTIONS, ROUTES } from '@/lib/constants';
-import { FOOTER_LEGAL, FOOTER_SUPPORT } from './nav-data';
+import { ESEALS_NAV_LINK, FOOTER_LEGAL, FOOTER_SUPPORT } from './nav-data';
 
 /**
  * Footer.
@@ -79,6 +79,14 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={ESEALS_NAV_LINK.href}
+                  className="text-body-sm text-text-secondary-inverse transition-colors duration-micro ease-in-out-quad hover:text-text-inverse"
+                >
+                  {ESEALS_NAV_LINK.label}
+                </a>
+              </li>
             </ul>
           </nav>
 

@@ -34,14 +34,24 @@ export interface NavItem {
   children?: { label: string; href: string }[];
 }
 
+/**
+ * The eSeals page (Sprint 17). Not a /solutions/<slug> route — the brief fixes
+ * the URL at /eseals — but a service, so it is listed with the solutions in the
+ * header and the footer. It replaced container-e-seal in both.
+ */
+export const ESEALS_NAV_LINK = { label: 'eSeals for customs cargo', href: ROUTES.eseals };
+
 export const PRIMARY_NAV: NavItem[] = [
   {
     label: 'Solutions',
     href: ROUTES.solutions,
-    children: LINKED_SOLUTIONS.map((s) => ({
-      label: s.name,
-      href: ROUTES.solution(s.slug),
-    })),
+    children: [
+      ...LINKED_SOLUTIONS.map((s) => ({
+        label: s.name,
+        href: ROUTES.solution(s.slug),
+      })),
+      ESEALS_NAV_LINK,
+    ],
   },
   // No children: there is no category route, and the products index groups by
   // family. Linking five category URLs that 404 is worse than one that works.

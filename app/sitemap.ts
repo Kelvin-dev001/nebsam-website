@@ -55,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }[] = [
     { path: ROUTES.home, priority: 1.0, changeFrequency: 'weekly' },
     { path: ROUTES.solutions, priority: 0.9, changeFrequency: 'monthly' },
+    // Sprint 17. A service page at the level of a solution, so the same weight.
+    { path: ROUTES.eseals, priority: 0.9, changeFrequency: 'monthly' },
     { path: ROUTES.products, priority: 0.9, changeFrequency: 'weekly' },
     { path: ROUTES.industries, priority: 0.7, changeFrequency: 'monthly' },
     { path: ROUTES.resources, priority: 0.6, changeFrequency: 'monthly' },

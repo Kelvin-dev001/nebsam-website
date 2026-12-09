@@ -4,6 +4,8 @@ import { getSolutions } from '@/lib/content';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, jsonLdGraph } from '@/lib/seo/schema';
 import { ROUTES } from '@/lib/constants';
+import { ESEALS_NAV_LINK } from '@/components/layout/nav-data';
+import { HERO } from '@/lib/eseals';
 
 /**
  * SOLUTIONS INDEX.
@@ -103,6 +105,21 @@ export default async function SolutionsIndexPage() {
                   </a>
                 </li>
               ))}
+              {/* Sprint 17: /eseals is a static page, not a `solutions` row,
+                  and it replaced container-e-seal in this list. The header
+                  shows no dropdown on desktop, so this list is how a desktop
+                  reader reaches it from the navigation. */}
+              <li className="border-b border-border-hairline">
+                <a
+                  href={ESEALS_NAV_LINK.href}
+                  className="group grid gap-x-10 gap-y-2 py-8 md:grid-cols-[22rem_1fr]"
+                >
+                  <h2 className="font-display-tight text-h3 text-text-primary underline-offset-4 group-hover:underline">
+                    {ESEALS_NAV_LINK.label}
+                  </h2>
+                  <p className="max-w-prose text-body text-text-secondary">{HERO.subheading}</p>
+                </a>
+              </li>
             </ul>
           )}
         </Shell>

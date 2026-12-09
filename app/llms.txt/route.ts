@@ -4,6 +4,7 @@ import {
   COMPANY,
   CONTACT,
   COVERAGE_TOWNS,
+  ESEAL_DESK,
   REGISTRATIONS,
   SITE_URL,
   isCurrent,
@@ -62,6 +63,7 @@ Business hours: ${CONTACT.hours}
 - WhatsApp (preferred): ${CONTACT.whatsapp.display} — https://wa.me/${CONTACT.whatsapp.e164}
 - Sales: ${CONTACT.salesEmail}
 - General: ${CONTACT.generalEmail}
+- eSeal desk (24/7, call or WhatsApp): ${ESEAL_DESK.map((p) => p.display).join(' or ')}
 
 ## Branches
 
@@ -82,6 +84,7 @@ ${COVERAGE_TOWNS.join(', ')}
 ## Solutions
 
 ${LINKED_SOLUTIONS.map((s) => `- ${s.name}: ${SITE_URL}${ROUTES.solution(s.slug)}`).join('\n')}
+- eSeals for customs cargo (KRA-approved ECTS vendor under the Multi-Vendor User-Owned eSeals Framework; eSeals for dry cargo and e-fuel seals for tankers, integrated with EAC RECTS): ${SITE_URL}${ROUTES.eseals}
 
 ## Products
 
