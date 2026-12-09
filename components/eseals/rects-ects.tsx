@@ -51,6 +51,7 @@ export function EsealsRectsEcts() {
           caption="RECTS and ECTS compared"
           headers={['', 'RECTS', 'ECTS']}
           rows={COMPARISON.map((r) => [r.row, r.rects, r.ects])}
+          scroll
         />
       </Shell>
     </Section>

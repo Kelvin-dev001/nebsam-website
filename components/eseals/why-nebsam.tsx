@@ -37,7 +37,6 @@ export function EsealsWhyNebsam() {
           caption="Nebsam eSeal services and what the customer gets"
           headers={['Service', 'What you get']}
           rows={SERVICES.map((s) => [s.service, s.gets])}
-          minWidth="30rem"
         />
 
         {/*

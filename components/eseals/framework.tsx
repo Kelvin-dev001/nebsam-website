@@ -98,7 +98,6 @@ export function EsealsFramework() {
             </span>,
             t.step,
           ])}
-          minWidth="20rem"
         />
 
         <div className="mt-12 max-w-prose border-t border-border-hairline pt-8">

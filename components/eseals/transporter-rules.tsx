@@ -44,7 +44,6 @@ export function EsealsTransporterRules() {
           caption="Do and don't for drivers and transporters"
           headers={['Do', "Don't"]}
           rows={DO_DONT.map((r) => [r.do, r.dont])}
-          minWidth="32rem"
         />
 
         <h3 className={`${h3} mt-16`}>When something goes wrong</h3>
@@ -52,7 +51,7 @@ export function EsealsTransporterRules() {
           caption="When something goes wrong: what happens and how fast"
           headers={['Situation', 'What happens', 'Response time']}
           rows={INCIDENTS.map((r) => [r.situation, r.happens, r.time])}
-          minWidth="44rem"
+          scroll
         />
 
         <h3 className={`${h3} mt-16`}>Who to contact</h3>
@@ -60,7 +59,6 @@ export function EsealsTransporterRules() {
           caption="Who to contact in each situation"
           headers={['Situation', 'Contact']}
           rows={CONTACTS.map((r) => [r.situation, r.contact])}
-          minWidth="28rem"
         />
       </Shell>
     </Section>
