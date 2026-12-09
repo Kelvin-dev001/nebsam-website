@@ -29,6 +29,7 @@ const EXPECTED = [
   ['/services/electronic-cargo-tracking-system', '/eseals'],
   // Retired in Sprint 17, replaced by /eseals.
   ['/solutions/container-e-seal', '/eseals'],
+  ['/resources/blog/what-is-a-container-e-seal', '/eseals'],
   // Dead nav links on the old site.
   ['/team', '/about'],
   ['/clients', '/about'],

@@ -68,6 +68,14 @@ const redirects = async () => [
     permanent: true,
   },
 
+  // Unpublished in Sprint 17 (RETIRED_BLOG_SLUGS): it described the retired
+  // e-lock, not the KRA eSeal. Migration 0052 sets the row to draft.
+  {
+    source: '/resources/blog/what-is-a-container-e-seal',
+    destination: '/eseals',
+    permanent: true,
+  },
+
   // ─── Dead navigation links on the old site (§2.3) ────────────────────────
   // Both were linked from the primary nav with no route behind them, so they
   // rendered a soft 404 at HTTP 200. If either was indexed, it was indexed as

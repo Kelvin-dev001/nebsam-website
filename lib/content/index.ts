@@ -1,6 +1,6 @@
 import 'server-only';
 import { publicClient, isDatabaseConfigured } from '@/lib/supabase/server';
-import { RETIRED_SOLUTION_SLUGS } from '@/lib/constants';
+import { RETIRED_BLOG_SLUGS, RETIRED_SOLUTION_SLUGS } from '@/lib/constants';
 import type {
   PublicBlogPost,
   PublicBranch,
@@ -177,7 +177,10 @@ export async function getBlogPosts(options?: {
       .from('public_blog_posts')
       .select('*')
       .order('published_at', { ascending: false })
-      .order('title', { ascending: true });
+      .order('title', { ascending: true })
+      // Retired posts are left out IN the query, not after it, so a limit of
+      // three still returns three.
+      .not('slug', 'in', `(${RETIRED_BLOG_SLUGS.join(',')})`);
     if (options?.categorySlug) q = q.eq('category_slug', options.categorySlug);
     if (options?.limit) q = q.limit(options.limit);
     const { data, error } = await q;
@@ -187,6 +190,7 @@ export async function getBlogPosts(options?: {
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<Result<PublicBlogPost | null>> {
+  if (RETIRED_BLOG_SLUGS.includes(slug)) return { data: null, configured: true };
   return query(async (db) => {
     const { data, error } = await db
       .from('public_blog_posts')

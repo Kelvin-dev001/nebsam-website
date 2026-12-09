@@ -91,6 +91,14 @@ export const DRAFT_SOLUTION_SLUGS: readonly string[] = ['school-bus-management']
 export const RETIRED_SOLUTION_SLUGS: readonly string[] = ['container-e-seal'];
 
 /**
+ * Blog posts unpublished in code, so the change holds at the deploy whatever the
+ * database says (migration 0052 sets the row to draft). Kelvin, 9 Dec 2026:
+ * 'what-is-a-container-e-seal' described the retired e-lock product, not the KRA
+ * customs eSeal; its URL 301s to /eseals in next.config.mjs.
+ */
+export const RETIRED_BLOG_SLUGS: readonly string[] = ['what-is-a-container-e-seal'];
+
+/**
  * The solutions a link may point at: every launch solution except drafts.
  * Navigation, the footer, the 404 page and llms.txt all read this, not
  * LAUNCH_SOLUTIONS — until Sprint 12b they linked to the draft, a 404, on every
