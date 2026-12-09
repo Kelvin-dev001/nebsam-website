@@ -128,8 +128,9 @@ a 301 only preserves equity if the destination is topically the same page.
 | From | To | Status |
 |---|---|---|
 | `/solutions/container-e-seal` | `/eseals` | ✅ 308 verified by `scripts/check-redirects.mjs` |
+| `/resources/blog/what-is-a-container-e-seal` | `/eseals` | Written; in `scripts/check-redirects.mjs` |
 
-Kelvin, 9 Dec 2026: the solution was titled "Electronic Cargo Tracking System (ECTS)" but described a commercial e-lock, and two pages answering to ECTS would compete. Filtered in code (`RETIRED_SOLUTION_SLUGS`) and unpublished by migration 0051 (V110).
+Kelvin, 9 Dec 2026: the solution was titled "Electronic Cargo Tracking System (ECTS)" but described a commercial e-lock, and two pages answering to ECTS would compete. Filtered in code (`RETIRED_SOLUTION_SLUGS`) and unpublished by migration 0051 (V110). The article went with it the same day (V109): it described the same e-lock. Filtered in code (`RETIRED_BLOG_SLUGS`) and unpublished by migration 0052.
 
 ### 2.3 Dead navigation links — need a decision and a redirect
 
