@@ -121,14 +121,24 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]): Json 
   };
 }
 
-export function serviceSchema(input: { name: string; description: string; path: string }): Json {
+export function serviceSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+  /** Defaults to Kenya. Only areas the visible page itself names. */
+  areaServed?: Json | Json[];
+}): Json {
   return {
     '@type': 'Service',
     name: input.name,
     description: input.description,
     url: `${SITE_URL}${input.path}`,
-    provider: { '@id': ORG_ID },
-    areaServed: { '@type': 'Country', name: 'Kenya' },
+    ...(input.serviceType ? { serviceType: input.serviceType } : {}),
+    // The @id resolves to the Organization node the site layout emits on every
+    // page; name is repeated so the node reads on its own in a validator.
+    provider: { '@type': 'Organization', '@id': ORG_ID, name: COMPANY.legalName },
+    areaServed: input.areaServed ?? { '@type': 'Country', name: 'Kenya' },
   };
 }
 

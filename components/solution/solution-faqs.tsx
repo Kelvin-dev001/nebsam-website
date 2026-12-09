@@ -19,7 +19,13 @@ import type { PublicFaq } from '@/types/content';
  * contradicts the visible page is worse than no schema, so there is exactly one
  * source for both.
  */
-export function SolutionFaqs({ faqs }: { faqs: PublicFaq[] }) {
+/**
+ * Only the three fields it renders, so a page whose questions are written in
+ * code rather than the `faqs` table (the eSeals page, Sprint 17) can reuse it.
+ */
+type FaqItem = Pick<PublicFaq, 'id' | 'question' | 'answer'>;
+
+export function SolutionFaqs({ faqs }: { faqs: FaqItem[] }) {
   if (faqs.length === 0) return null;
 
   return (
