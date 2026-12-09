@@ -247,6 +247,19 @@ viewport at 1024 and 1440), and its overlay panel is solid. So these are plain p
 | `brand-signal-ink` "All articles" link | `surface-raised` (Resources) | **5.96** | PASS |
 | `text-primary` article titles | `surface-raised` | **16.49** | PASS |
 
+The eSeals page (Sprint 17, 9 Dec 2026). It uses no new token and no glass; the phone call bar
+is `.glass-bar`, already measured above. New pairings only:
+
+| Foreground | Background | Ratio | Verdict |
+|---|---|---|---|
+| `brand-signal` "Stage n" labels | `brand-navy-raised` (the five stages) | **5.17** | PASS |
+| `text-secondary-inverse` stage text / `text-inverse` stage titles | `brand-navy-raised` | **10.89 / 17.15** | PASS |
+| `brand-signal` step numerals | `brand-navy` | **5.61** | PASS |
+| `brand-signal-ink` station `tel:` links | `surface-raised` | **5.96** | PASS |
+| `brand-signal-ink` "Rule n" labels, KRA links | `surface` | **6.56** | PASS |
+| `state-warn` rule beside the arming/disarming notes | `brand-navy` | 8.62 | decorative; the text carries the note |
+| `state-warn` rule on the notice banner | `surface-raised` | 1.96 | decorative only: the "Notice" label and the text carry the meaning, so no ratio is required |
+
 ---
 
 ## 4. Typography

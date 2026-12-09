@@ -60,11 +60,13 @@ client-side rendering for its content.
 | `/solutions/ai-video-telematics` | Launch |
 | `/solutions/school-bus-management` | Launch, pending legal review |
 | `/solutions/speed-governors` | Launch, pending V02 |
-| `/solutions/container-e-seal` | Launch — **receives the ECTS 301** |
+| `/solutions/container-e-seal` | **Retired in Sprint 17** (9 Dec 2026) — 301 → `/eseals` (§2.4) |
 | `/solutions/radio-communication` | Launch |
 | `/solutions/vehicle-key-programming` | Launch |
 | `/solutions/fleet-management` | **Deferred past launch** — slug reserved, not minted |
 | `/solutions/asset-tracking` | **Deferred past launch** — slug reserved, not minted |
+
+**`/eseals`** (Sprint 17) is a service page outside `/solutions`: the eSeal content brief fixes the URL at `nebsamdigital.com/eseals`. Static, `app/(site)/eseals/page.tsx`; listed with the solutions in the mobile menu, the footer, the `/solutions` index, the sitemap and `llms.txt`.
 
 A deferred slug is **not** published as a stub and **not** placed in the sitemap. A reserved slug
 that 404s is honest; a stub page that ranks for an intent it cannot satisfy is worse than nothing.
@@ -106,7 +108,7 @@ All redirects are **permanent (308/301)**.
 
 | From | To | Status |
 |---|---|---|
-| `/services/electronic-cargo-tracking-system` | `/solutions/container-e-seal` | ✅ **confirmed this sprint** |
+| `/services/electronic-cargo-tracking-system` | ~~`/solutions/container-e-seal`~~ → **`/eseals`** since Sprint 17 | ✅ |
 
 This route is live. It is served by the dynamic `/services/:serviceName` route (`src/App.js:24`) and
 resolved from the `serviceMeta` map in `ServiceDetail.js`; it sits in the primary navigation
@@ -114,10 +116,20 @@ resolved from the `serviceMeta` map in `ServiceDetail.js`; it sits in the primar
 and ~20 dedicated images. It appears in **none** of `public/sitemap.xml`,
 `content-source/07-legacy-site/indexed-urls.txt`, or brief PART 7.0.
 
-**Requirement on the destination:** `/solutions/container-e-seal` must carry "Electronic Cargo
+*Superseded in Sprint 17 (§2.4): ECTS now names the KRA customs eSeal service, and the 301 goes straight to `/eseals`, with no chain through the retired solution.*
+
+**Requirement on the destination (Sprint 2):** `/solutions/container-e-seal` must carry "Electronic Cargo
 Tracking System (ECTS)" in its `<title>` and H1. The slug follows the confirmed PART 4.3 taxonomy,
 but the term the page currently ranks for is "electronic cargo tracking system" / "ECTS Kenya", and
 a 301 only preserves equity if the destination is topically the same page.
+
+### 2.4 Retired in Sprint 17
+
+| From | To | Status |
+|---|---|---|
+| `/solutions/container-e-seal` | `/eseals` | ✅ 308 verified by `scripts/check-redirects.mjs` |
+
+Kelvin, 9 Dec 2026: the solution was titled "Electronic Cargo Tracking System (ECTS)" but described a commercial e-lock, and two pages answering to ECTS would compete. Filtered in code (`RETIRED_SOLUTION_SLUGS`) and unpublished by migration 0051 (V110).
 
 ### 2.3 Dead navigation links — need a decision and a redirect
 
