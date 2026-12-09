@@ -171,9 +171,12 @@ export interface EsealStation {
 /**
  * eSeal station contacts, from the eSeal brief's station coverage table.
  *
- * ONLY ROWS WITH A NAMED OFFICER AND A NUMBER. The brief's Mombasa, Nairobi,
- * Nakuru and eight Kenyan exit-point rows still read "[name]" / "[phone]", so
- * they are left out rather than published half-filled (register V105). These
+ * ONLY ROWS WITH A CONFIRMED NUMBER. Mombasa and Nairobi have no officer named
+ * yet, but Kelvin confirmed on 9 Dec 2026 that their numbers are eSeal lines,
+ * not branch lines (V107), so they ship as "eSeal line". The brief's Nakuru
+ * row (the branch number, "[name]") and eight Kenyan exit-point rows
+ * ("[name]" / "[phone]") are left out rather than published half-filled
+ * (register V105). These
  * are people stationed at border posts, not offices: never describe a row as a
  * branch, and never total them.
  */
@@ -189,6 +192,18 @@ export const ESEAL_STATIONS: EsealStation[] = [
     type: 'General enquiries',
     officer: 'Front desk',
     phones: [HEAD_OFFICE_LINE],
+  },
+  {
+    station: 'Mombasa (port, CFSs)',
+    type: 'Arming',
+    officer: 'eSeal line',
+    phones: [{ display: '0793 384 242', e164: '+254793384242' }],
+  },
+  {
+    station: 'Nairobi (ICD)',
+    type: 'Arming / destination',
+    officer: 'eSeal line',
+    phones: [{ display: '0799 359 578', e164: '+254799359578' }],
   },
   {
     station: 'Rusumo (Tanzania border)',
