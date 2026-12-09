@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { addToCart } from '@/lib/cart';
 import { ROUTES } from '@/lib/constants';
+import { useBottomBar } from '@/components/ui/use-bottom-bar';
 
 /**
  * STICKY BUY BAR — phones only (Sprint 16).
@@ -45,49 +46,10 @@ export function StickyBuyBar({
   price: string;
   action: Action;
 }) {
-  const [open, setOpen] = React.useState(false);
+  // Open/close on the buy box, the root data-buy-bar flag, and the WCAG 2.4.11
+  // focus clearance all live in the shared hook (Sprint 17).
+  const open = useBottomBar('buy-box', action.kind);
   const [added, setAdded] = React.useState(false);
-
-  React.useEffect(() => {
-    const target = document.getElementById('buy-box');
-    if (!target || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      // Open only once the buy box has gone ABOVE the screen, not before it.
-      setOpen(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-    });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
-
-  React.useEffect(() => {
-    const root = document.documentElement;
-    if (open) root.setAttribute('data-buy-bar', action.kind);
-    else root.removeAttribute('data-buy-bar');
-    return () => root.removeAttribute('data-buy-bar');
-  }, [open, action.kind]);
-
-  // WCAG 2.4.11. `scroll-padding-bottom` alone is not enough: Chrome does not
-  // scroll an element that is already partly on screen, so Tab could stop on a
-  // link with its lower half under the bar (the footer's phone numbers did,
-  // measured). While the bar is open, a focused element it would cover is
-  // scrolled clear. Instant, not smooth: this answers a key press.
-  React.useEffect(() => {
-    if (!open) return;
-    const bar = document.querySelector<HTMLElement>('.buy-bar');
-    const onFocus = (event: FocusEvent) => {
-      const el = event.target as HTMLElement | null;
-      if (!bar || !el || bar.contains(el) || typeof el.getBoundingClientRect !== 'function') return;
-      // One frame later: after the browser's own scroll to the focused element,
-      // and only if the bar is still open (focusing the buy box closes it).
-      requestAnimationFrame(() => {
-        if (bar.dataset.open !== 'true') return;
-        const overlap = el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
-        if (overlap > 0) window.scrollBy({ top: overlap + 12, behavior: 'instant' });
-      });
-    };
-    document.addEventListener('focusin', onFocus);
-    return () => document.removeEventListener('focusin', onFocus);
-  }, [open]);
 
   return (
     <div
