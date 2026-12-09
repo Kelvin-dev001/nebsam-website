@@ -136,6 +136,134 @@ export function whatsappUrl(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
+/** A phone number in the three forms the eSeals page needs. */
+export interface Phone {
+  /** As the brief and the reader write it: "0759 000 111", "+250 792 336 009". */
+  display: string;
+  /** E.164 with the plus, for `tel:` links. */
+  e164: string;
+}
+
+export function telHref(phone: Phone): string {
+  return `tel:${phone.e164}`;
+}
+
+/**
+ * The 24/7 eSeal desk — call or WhatsApp (eSeal content brief, 9 Dec 2026,
+ * "Company facts (confirmed)"). The first number is the same line as
+ * CONTACT.whatsapp; it is written here in the local form the brief uses.
+ */
+export const ESEAL_DESK: readonly [Phone, Phone] = [
+  { display: '0759 000 111', e164: '+254759000111' },
+  { display: '0702 444 666', e164: '+254702444666' },
+];
+
+/** "Main line 0768 838 520" — eSeal brief, company facts (confirmed). */
+export const HEAD_OFFICE_LINE: Phone = { display: '0768 838 520', e164: '+254768838520' };
+
+export interface EsealStation {
+  station: string;
+  type: string;
+  officer: string;
+  phones: Phone[];
+}
+
+/**
+ * eSeal station contacts, from the eSeal brief's station coverage table.
+ *
+ * ONLY ROWS WITH A NAMED OFFICER AND A NUMBER. The brief's Mombasa, Nairobi,
+ * Nakuru and eight Kenyan exit-point rows still read "[name]" / "[phone]", so
+ * they are left out rather than published half-filled (register V105). These
+ * are people stationed at border posts, not offices: never describe a row as a
+ * branch, and never total them.
+ */
+export const ESEAL_STATIONS: EsealStation[] = [
+  {
+    station: 'eSeal desk (24/7)',
+    type: 'Bookings, alerts, failures',
+    officer: 'Duty officer',
+    phones: [...ESEAL_DESK],
+  },
+  {
+    station: 'Head office',
+    type: 'General enquiries',
+    officer: 'Front desk',
+    phones: [HEAD_OFFICE_LINE],
+  },
+  {
+    station: 'Rusumo (Tanzania border)',
+    type: 'Border',
+    officer: 'Sophie',
+    phones: [{ display: '+250 792 336 009', e164: '+250792336009' }],
+  },
+  {
+    station: 'Cyanika (Uganda – Goma route)',
+    type: 'Border',
+    officer: 'Abdala',
+    phones: [{ display: '+256 777 973 868', e164: '+256777973868' }],
+  },
+  {
+    station: 'Kagitumba / Mirama Hills',
+    type: 'Border',
+    officer: 'Damour',
+    phones: [{ display: '+250 781 862 256', e164: '+250781862256' }],
+  },
+  {
+    station: 'Gatuna / Katuna',
+    type: 'Border',
+    officer: 'Musengimana Deudonne',
+    phones: [{ display: '+250 788 865 520', e164: '+250788865520' }],
+  },
+  {
+    station: 'Rubavu (Goma – DRC)',
+    type: 'Border',
+    officer: 'Sophie',
+    phones: [{ display: '+250 792 336 009', e164: '+250792336009' }],
+  },
+  {
+    station: 'Rusizi (Bukavu – DRC)',
+    type: 'Border',
+    officer: 'Sophie',
+    phones: [{ display: '+250 792 336 009', e164: '+250792336009' }],
+  },
+  {
+    station: 'Magerwa Dry Port, Kigali',
+    type: 'Dry port',
+    officer: 'Hesron Habimana',
+    phones: [{ display: '+250 788 443 620', e164: '+250788443620' }],
+  },
+  {
+    station: 'Dubai Port, Kigali',
+    type: 'Dry port',
+    officer: 'Hesron Habimana',
+    phones: [{ display: '+250 788 443 620', e164: '+250788443620' }],
+  },
+  {
+    station: 'Economic Zone (private bonds)',
+    type: 'Bonded area',
+    officer: 'Augustine',
+    phones: [{ display: '+250 788 312 323', e164: '+250788312323' }],
+  },
+  {
+    station: 'Goli (Uganda)',
+    type: 'Border',
+    officer: 'Innocent',
+    phones: [{ display: '+256 702 195 742', e164: '+256702195742' }],
+  },
+  {
+    station: 'Mpondwe',
+    type: 'Border',
+    officer: 'Esther Makeo',
+    phones: [{ display: '+256 786 981 486', e164: '+256786981486' }],
+  },
+  {
+    station: 'Lia Border (DRC)',
+    type: 'Border',
+    officer: 'Enzama Emma',
+    phones: [{ display: '+256 790 535 999', e164: '+256790535999' }],
+  },
+];
+
 /**
  * Agents and technicians — NOT branches.
  *
