@@ -92,6 +92,8 @@
 
 /* ── The Home hero (ADR-0009) ───────────────────────────────────────────────
    One <picture> that changes role by breakpoint (components/home/hero-photo.tsx).
+   The /eseals hero uses the same three classes (components/eseals/hero-photo.tsx,
+   15 Dec 2026), so a change here changes both heroes.
 
    Below lg the photo sits UNDER the text, and the scrim only blends its top
    edge into the navy above it: no text is ever on the photograph there.
