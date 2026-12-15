@@ -77,6 +77,13 @@ use**, as 88px thumbnails after load with empty alt (the link text names each ch
 security and speed governor solution bands, the AI video telematics band for trucks, and the
 cross-border transport industry crop for cargo. No new file.
 
+**Sprint 17 (15 Dec 2026): the `/eseals` hero reuses the cross-border transport photo** (both
+crops, Kelvin's choice), through its own module `lib/media/eseals.ts`, not the industries
+registry. It follows the Home hero's composition: under the text below lg, behind a solid navy
+scrim from lg. The e-seal blog cover was turned down for it because its AI-drawn seal would read as
+Nebsam's own eSeal while no seal photo exists (V106); the cargo source above stays unused. No new
+file.
+
 **Still to come from Kelvin** (promised 4 Oct 2026 "tomorrow"): client logos (with V12 permission),
 all six certificate scans, platform screenshots, and the recovery and cargo solution photos.
 
