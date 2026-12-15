@@ -39,8 +39,20 @@ export const META = {
   description: `KRA-approved eSeals and e-fuel seals for transit and export cargo. Fitting, 24/7 support and border hand-over. Call or WhatsApp ${desk1.display}.`,
 } as const;
 
-export const NOTICE =
-  'Since 26 October 2026, KRA-owned eSeals for dry cargo and motor vehicles are no longer in use. Cargo under customs control must now move on a seal from a KRA-approved vendor.';
+const NOTICE_CHANGE =
+  'Since 26 October 2026, KRA-owned eSeals for dry cargo and motor vehicles are no longer in use.';
+
+export const NOTICE = `${NOTICE_CHANGE} Cargo under customs control must now move on a seal from a KRA-approved vendor.`;
+
+/**
+ * The Home hero's eSeals line (Kelvin, 15 Dec 2026): the notice's first
+ * sentence, then a link whose words are the hero's first trust fact. Both are
+ * the brief's, so Home says nothing about eSeals that /eseals does not.
+ */
+export const HOME_NOTICE = {
+  text: NOTICE_CHANGE,
+  link: 'Nebsam is a KRA-approved eSeal vendor',
+} as const;
 
 // ── What changed in 2026 ────────────────────────────────────────────────────
 

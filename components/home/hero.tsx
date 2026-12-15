@@ -3,6 +3,8 @@ import { Eyebrow, Section, Shell } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { Reveal } from '@/components/motion/reveal';
 import { BRANCHES, SHORT_DESCRIPTION, whatsappUrl } from '@/lib/company';
+import { ROUTES } from '@/lib/constants';
+import { HOME_NOTICE } from '@/lib/eseals';
 
 /**
  * HERO — homepage section 1.
@@ -60,6 +62,23 @@ export function Hero() {
     >
       <Shell className="relative z-10 w-full pb-10 pt-14 md:pb-16 md:pt-24 lg:py-24">
         <div className="hero-copy">
+          {/*
+            THE eSEALS NOTICE (Kelvin, 15 Dec 2026): the change transporters
+            have to act on, first, without a thirteenth section (the brief's
+            cap). The amber rule is signal, as on /eseals' own notice; the text
+            is the plain pairings on navy. Wording: HOME_NOTICE, lib/eseals.ts.
+            Outside Reveal: it is above the fold and never animates anyway.
+          */}
+          <p className="mb-8 max-w-prose border-l-2 border-state-warn pl-4 text-body-sm text-text-secondary-inverse">
+            {HOME_NOTICE.text}{' '}
+            <a
+              href={ROUTES.eseals}
+              className="font-medium text-brand-signal underline decoration-1 underline-offset-4 transition-all duration-micro ease-in-out-quad hover:decoration-2"
+            >
+              {HOME_NOTICE.link}
+            </a>
+          </p>
+
           <Reveal index={0}>
             <Eyebrow dot>{BRANCHES.map((b) => b.name).join(' · ')}</Eyebrow>
           </Reveal>
